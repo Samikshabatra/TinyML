@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![TensorFlow Lite](https://img.shields.io/badge/TensorFlow%20Lite-INT8-orange)
 ![Edge AI](https://img.shields.io/badge/Edge%20AI-microcontrollers-green)
-![Labs](https://img.shields.io/badge/labs-1-informational)
+![Labs](https://img.shields.io/badge/labs-2-informational)
 
 A collection of **TinyML** implementations and experiments: machine learning models small enough to run on microcontrollers and other edge devices with only kilobytes of memory and milliwatts of power.
 
@@ -16,6 +16,7 @@ Every lab follows the complete path a real embedded ML product takes. It starts 
 | # | Lab | Sensor | Task | Final model | Highlights |
 |---|---|---|---|---|---|
 | 1 | [**Real-Time Rotational Dynamics & Edge-AI Payload Safety System**](Lab1-Payload-Safety-System/) | Phone gyroscope (phyphox, 100 Hz) | Predict that a payload will fall off a tilting device **up to 2 s before it happens** | 545-param MLP, **INT8, 3.52 KB** | 81.2% test accuracy, no accuracy loss after quantization, automatic labelling, leak-free group split, `model.h` export |
+| 2 | [**Multi-Class Human Activity Recognition**](Lab2-Human-Activity-Recognition/Lab2_tm_2548545.ipynb) | Phone accelerometer (phyphox) | Classify idle, walking and sit-ups | Three-class activity classifier | Compares four TensorFlow Lite model variants |
 
 <p align="center">
   <img src="Lab1-Payload-Safety-System/assets/fall_detection.png" alt="Lab 1: detected falls and early-warning zones" width="90%">
