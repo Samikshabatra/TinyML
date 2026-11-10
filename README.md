@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![TensorFlow Lite](https://img.shields.io/badge/TensorFlow%20Lite-INT8-orange)
 ![Edge AI](https://img.shields.io/badge/Edge%20AI-microcontrollers-green)
-![Labs](https://img.shields.io/badge/labs-4-informational)
+![Labs](https://img.shields.io/badge/labs-5-informational)
 
 A collection of **TinyML** implementations and experiments: machine learning models small enough to run on microcontrollers and other edge devices with only kilobytes of memory and milliwatts of power.
 
@@ -19,6 +19,7 @@ Every lab follows the complete path a real embedded ML product takes. It starts 
 | 2 | [**Multi-Class Human Activity Recognition**](Lab2-Human-Activity-Recognition/Lab2_tm_2548545.ipynb) | Phone accelerometer (phyphox) | Classify idle, walking and sit-ups | Three-class activity classifier | Compares four TensorFlow Lite model variants |
 | 4 | [**Quantization-Aware Training**](Lab4-Quantization-Aware-Training/2548545_Lab4_TM.ipynb) | CIFAR-10 images | Classify images into ten categories | MobileNetV2 | Compares quantization-aware training with post-training quantization |
 | 5 | [**Keyword Spotting**](Lab5-Keyword-Spotting/2548545_TinyML_Lab5.ipynb) | Mini Speech Commands audio (16 kHz) | Distinguish the spoken word "stop" from other words and silence | INT8 depthwise separable CNN | Uses MFCC features and evaluates on speakers held out from training |
+| 6 | [**Streaming Keyword Spotting**](Lab6-Streaming-Keyword-Spotting/2548545_TinyML_Lab6.ipynb) | Recorded and live microphone audio (16 kHz) | Detect the spoken word "stop" in a continuous stream | INT8 keyword classifier from Lab 5 | Evaluates detection thresholds, missed stops, false alarms and inference time |
 
 <p align="center">
   <img src="Lab1-Payload-Safety-System/assets/fall_detection.png" alt="Lab 1: detected falls and early-warning zones" width="90%">
