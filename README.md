@@ -5,129 +5,50 @@
 ![Edge AI](https://img.shields.io/badge/Edge%20AI-microcontrollers-green)
 ![Labs](https://img.shields.io/badge/labs-8-informational)
 
-A collection of **TinyML** implementations and experiments: machine learning models small enough to run on microcontrollers and other edge devices with only kilobytes of memory and milliwatts of power.
+Eight notebooks explore how to recognise motion, speech and people with models small enough for edge devices. Labs 1 and 2 use phone sensors. Lab 4 studies how quantization affects an image classifier. Labs 5–9 cover speech and vision, including two ESP32 demos where a laptop supplies the input and the board makes the decision.
 
-Every lab follows the complete path a real embedded ML product takes. It starts with **collecting real sensor data**, then goes through signal processing, feature engineering, training a tiny model, **quantizing it to INT8 with TensorFlow Lite**, and exporting a **C header ready for TensorFlow Lite Micro**.
+## Lab notebooks
 
----
+| Lab | Notebook | What you build or measure |
+|---|---|---|
+| 1 | [Real-Time Rotational Dynamics & Edge-AI Payload Safety System](Lab1-Payload-Safety-System/2548545_Lab1.ipynb) | Use a phone gyroscope to predict a payload fall up to two seconds ahead. The 3.52 KB INT8 model reaches 81.2% test accuracy. [Method, results and figures](Lab1-Payload-Safety-System/README.md) |
+| 2 | [Multi-Class Human Activity Recognition](Lab2-Human-Activity-Recognition/Lab2_tm_2548545.ipynb) | Classify idle, walking and sit-ups from one-second accelerometer windows. Compare four TensorFlow Lite variants on accuracy, memory footprint and speed. |
+| 4 | [Quantization-Aware Training](Lab4-Quantization-Aware-Training/2548545_Lab4_TM.ipynb) | Train MobileNetV2 on CIFAR-10 and compare post-training quantization with quantization-aware training on accuracy, model size and latency. |
+| 5 | [Keyword Spotting](Lab5-Keyword-Spotting/2548545_TinyML_Lab5.ipynb) | Train a depthwise separable CNN to distinguish “stop”, other words and silence. Evaluate on unseen speakers and export the INT8 model for Lab 6. |
+| 6 | [Streaming Keyword Spotting](Lab6-Streaming-Keyword-Spotting/2548545_TinyML_Lab6.ipynb) | Run the Lab 5 model on sliding audio windows. Tune the detection threshold and count missed stops and false alarms in continuous speech. |
+| 7 | [Visual Wake Words with Transfer Learning](Lab7-Visual-Wake-Words/Lab7_VWW_Transfer_Learning.ipynb) | Fine-tune MobileNetV2 to detect people in COCO images. Compare float and INT8 models, choose a threshold on validation data and try it on phone photos. |
+| 8 | [Keyword Spotting on ESP32](Lab8-ESP32-Keyword-Spotting/kws_esp32.ipynb) | Recognise “on” and “off” with an INT8 CNN. The laptop sends microphone features over USB and the ESP32 controls an LED. [Download the deployment package](Lab8-ESP32-Keyword-Spotting/kws_package.zip) |
+| 9 | [Visual Wake Words on ESP32](Lab9-ESP32-Visual-Wake-Words/visual_wake_words_esp32.ipynb) | Train a small CNN on COCO images and export an INT8 deployment package. The laptop sends webcam frames over USB and the ESP32 lights an LED when it detects a person. |
 
-## Labs
-
-| # | Lab | Sensor | Task | Final model | Highlights |
-|---|---|---|---|---|---|
-| 1 | [**Real-Time Rotational Dynamics & Edge-AI Payload Safety System**](Lab1-Payload-Safety-System/) | Phone gyroscope (phyphox, 100 Hz) | Predict that a payload will fall off a tilting device **up to 2 s before it happens** | 545-param MLP, **INT8, 3.52 KB** | 81.2% test accuracy, no accuracy loss after quantization, automatic labelling, leak-free group split, `model.h` export |
-| 2 | [**Multi-Class Human Activity Recognition**](Lab2-Human-Activity-Recognition/Lab2_tm_2548545.ipynb) | Phone accelerometer (phyphox) | Classify idle, walking and sit-ups | Three-class activity classifier | Compares four TensorFlow Lite model variants |
-| 4 | [**Quantization-Aware Training**](Lab4-Quantization-Aware-Training/2548545_Lab4_TM.ipynb) | CIFAR-10 images | Classify images into ten categories | MobileNetV2 | Compares quantization-aware training with post-training quantization |
-| 5 | [**Keyword Spotting**](Lab5-Keyword-Spotting/2548545_TinyML_Lab5.ipynb) | Mini Speech Commands audio (16 kHz) | Distinguish the spoken word "stop" from other words and silence | INT8 depthwise separable CNN | Uses MFCC features and evaluates on speakers held out from training |
-| 6 | [**Streaming Keyword Spotting**](Lab6-Streaming-Keyword-Spotting/2548545_TinyML_Lab6.ipynb) | Recorded and live microphone audio (16 kHz) | Detect the spoken word "stop" in a continuous stream | INT8 keyword classifier from Lab 5 | Evaluates detection thresholds, missed stops, false alarms and inference time |
-| 7 | [**Visual Wake Words with Transfer Learning**](Lab7-Visual-Wake-Words/Lab7_VWW_Transfer_Learning.ipynb) | COCO 2017 images | Detect whether a person is present | Fine-tuned MobileNetV2 | Compares float and INT8 models and tunes the detection threshold |
-| 8 | [**Keyword Spotting on ESP32**](Lab8-ESP32-Keyword-Spotting/kws_esp32.ipynb) | Google Speech Commands audio | Recognize the spoken commands **on** and **off** | INT8 convolutional neural network | [Deployment package](Lab8-ESP32-Keyword-Spotting/kws_package.zip) includes the ESP32 sketch, model header and laptop script |
-| 9 | [**Visual Wake Words on ESP32**](Lab9-ESP32-Visual-Wake-Words/visual_wake_words_esp32.ipynb) | Images | Detect whether a person is present | INT8 convolutional neural network | Trains a small CNN and exports the model for ESP32 inference |
+The numbering follows the submitted labs. This repository contains Labs 1, 2 and 4–9.
 
 <p align="center">
-  <img src="Lab1-Payload-Safety-System/assets/fall_detection.png" alt="Lab 1: detected falls and early-warning zones" width="90%">
-  <br><em>Lab 1: gyroscope magnitude with detected falls (red lines) and the 2-second early-warning zones the model learns to recognise.</em>
+  <img src="Lab1-Payload-Safety-System/assets/fall_detection.png" alt="Lab 1 gyroscope trace showing detected falls and the two-second warning windows" width="90%">
+  <br><em>Lab 1 uses the two seconds before each detected fall to label early-warning examples.</em>
 </p>
 
----
+## Running the labs
 
-## What is TinyML?
+Open a notebook from the table in [Google Colab](https://colab.research.google.com/) and follow its setup cells. For a local Jupyter environment, clone the repository, create and activate a Python virtual environment, then run `python -m pip install -r requirements.txt` and `jupyter notebook`. The [shared requirements](requirements.txt) cover the core Python stack. Individual notebooks specify additional packages, uploads and hardware steps.
 
-TinyML runs machine learning inference **directly on low-power microcontrollers** such as Arm Cortex-M boards, ESP32 and Arduino Nano 33 BLE Sense, instead of sending data to the cloud.
-
-| Why on-device? | |
+| Labs | Inputs and run order |
 |---|---|
-| **Latency** | Decisions in milliseconds, with no network round trip |
-| **Privacy** | Raw sensor data never leaves the device |
-| **Power** | Runs for months on a coin cell |
-| **Offline** | Works without connectivity |
-| **Cost** | Microcontrollers cost only a few dollars |
-
-The catch is hardware with **~256 KB of flash and ~64 KB of RAM**. Models have to be tiny, and they usually run on integer-only arithmetic, which is what these labs focus on.
-
-## Common pipeline
-
-```
-┌────────────┐   ┌──────────────┐   ┌────────────┐   ┌────────────┐   ┌──────────────┐   ┌─────────────┐
-│ Sensor data│──►│ Preprocessing│──►│ Features / │──►│ Tiny model │──►│ TFLite + INT8│──►│ C header    │
-│ collection │   │ filter, trim │   │ windowing  │   │ training   │   │ quantization │   │ TFLite Micro│
-└────────────┘   └──────────────┘   └────────────┘   └────────────┘   └──────────────┘   └─────────────┘
-```
-
-Every lab also covers:
-- **Leak-free evaluation**: splits that respect time and window overlap.
-- **Baseline comparison**: a classical ML model against the neural network.
-- **Quantization study**: FP32, dynamic-range and full INT8 compared on size, accuracy and latency.
-- **Interpretability**: permutation feature importance and error analysis.
-- **Deployment simulation**: the on-device inference loop reproduced in Python.
-
-## Tech stack
-
-| Area | Tools |
-|---|---|
-| Data collection | [phyphox](https://phyphox.org/) smartphone sensors |
-| Signal processing | NumPy, pandas, SciPy (Butterworth filters, resampling) |
-| Classical ML | scikit-learn |
-| Deep learning | TensorFlow / Keras |
-| Edge optimization | TensorFlow Lite converter: FP32, dynamic range, full INT8 |
-| Deployment | TensorFlow Lite Micro C arrays (`xxd -i` equivalent) |
-| Visualization | Matplotlib, Seaborn |
-| Environment | Google Colab / Jupyter |
-
-## Getting started
-
-### Run in Google Colab (easiest)
-1. Open a lab's `.ipynb` in [Google Colab](https://colab.research.google.com/).
-2. Upload the CSV from that lab's `data/` folder to `/content/`.
-3. *Runtime → Run all*.
-
-### Run locally
-```bash
-git clone https://github.com/Samikshabatra/TinyML.git
-cd TinyML
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-jupyter notebook
-```
-Each lab's README says which data path to change for local runs and lists every file the notebook produces.
-
-## Repository structure
-
-```
-TinyML/
-├── README.md                        # you are here
-├── requirements.txt                 # shared Python dependencies
-├── .gitignore                       # ignores generated models / CSVs
-└── Lab1-Payload-Safety-System/
-    ├── README.md                    # full write-up: method, results, deployment
-    ├── 2548545_Lab1.ipynb           # end-to-end notebook
-    ├── data/                        # raw phyphox gyroscope recording
-    └── assets/                      # figures used in the README
-```
-
-Model files (`.keras`, `.tflite`, `model.h`, `scaler.json`) are **generated by the notebooks** and git-ignored, so the repository stays small and always matches the code.
-
-## Roadmap
-
-Planned topics for upcoming labs:
-
-- [x] Sensor-based classification with INT8 deployment (Lab 1)
-- [ ] Keyword spotting (audio + MFCC features)
-- [ ] Visual TinyML (person / object detection on low-resolution images)
-- [ ] Anomaly detection with autoencoders on vibration data
-- [ ] Deploying to physical hardware (Arduino / ESP32) with on-board latency and power measurements
+| 1 and 2 | Lab 1 includes its [raw gyroscope recording](Lab1-Payload-Safety-System/data/). For Lab 2, supply three phyphox accelerometer recordings named `idle.csv`, `walking.csv` and `situps.csv`. |
+| 4 | Run the environment setup cell before importing TensorFlow. The notebook loads CIFAR-10 and uses the TensorFlow Model Optimization Toolkit for quantization-aware training. |
+| 5 and 6 | Run Lab 5 first. Lab 6 uses three files exported by Lab 5, `kws_int8.tflite`, `kws_config.json` and `kws_bench_clips.npz`. The live trials also use phone recordings and a microphone. |
+| 7 | The notebook downloads COCO data. Supply five phone photos for the final person-detection test. |
+| 8 and 9 | Run the training and export cells in Colab. For the hardware demo, connect the ESP32 to the laptop over USB, flash the Arduino sketch and run the laptop script. Lab 8 includes a ready-made ZIP. Lab 9 generates its ZIP in the notebook. |
 
 ## References
 
 - Warden, P. & Situnayake, D. *TinyML: Machine Learning with TensorFlow Lite on Arduino and Ultra-Low-Power Microcontrollers.* O'Reilly, 2019.
-- [TensorFlow Lite for Microcontrollers](https://www.tensorflow.org/lite/microcontrollers)
+- [phyphox smartphone sensors](https://phyphox.org/)
 - [TensorFlow Lite post-training quantization](https://www.tensorflow.org/lite/performance/post_training_quantization)
+- [TensorFlow Lite for Microcontrollers](https://www.tensorflow.org/lite/microcontrollers)
+- [Visual Wake Words Dataset](https://arxiv.org/abs/1906.05721)
+- [COCO dataset](https://cocodataset.org/#download)
 - [tinyML Foundation](https://www.tinyml.org/)
-- [phyphox](https://phyphox.org/)
 
 ## Author
 
 **Samiksha Batra**, [GitHub @Samikshabatra](https://github.com/Samikshabatra)
-
-If you find this useful, consider giving the repo a ⭐.
